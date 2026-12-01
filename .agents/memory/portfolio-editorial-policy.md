@@ -17,11 +17,11 @@ The owner identified the official Generational Intelligence emblem as a Triskeli
 
 **Why evergreen containment:** The original artwork is predominantly white and would lose important marks against light backgrounds; the owner chose background containment rather than replacement or recolouring.
 
-The owner approved public links to both product websites while retaining “In Development” for both products.
+The earlier two-product presentation used “In Development” labels. The owner subsequently approved importing the externally authored four-company landing page, including its copy and presentation, as the new development design.
 
-**Why:** Reachable product websites do not establish that either software product has launched or is commercially available.
+**Why:** The owner explicitly made GitHub's approved implementation the source of truth, rather than requesting another independently authored redesign. Reachable product websites still do not establish commercial launch.
 
-**How to apply:** Keep the development labels and purpose-qualified descriptions when maintaining these links; do not infer launch status from a successful website response.
+**How to apply:** Follow the approved four-company implementation for Angaro, GatherWell, CARMA and Hidden Gems. Preserve its missing-logo placeholders and “Website coming soon” for Hidden Gems; do not invent its URL or artwork.
 
 Company/About information should be small and unobtrusive at the very bottom of the footer, not a large standalone section in the middle of the homepage.
 
@@ -29,8 +29,8 @@ Company/About information should be small and unobtrusive at the very bottom of 
 
 **How to apply:** Preserve the footer-only About placement and its compact presentation in future website revisions unless the owner explicitly changes direction.
 
-Website refinements must follow the owner's specified compact scale without creative additions or an independent redesign. Treat size limits as caps; do not enlarge elements already smaller.
+Website refinements must follow the owner's approved external implementation without creative additions or an independent redesign.
 
 **Why:** The owner repeatedly flagged oversized presentation and explicitly withheld creative discretion for the compact-scale refinement.
 
-**How to apply:** Reuse the existing components and approved ivory/evergreen design, copy and artwork; do not introduce new visual treatments while making sizing corrections.
+**How to apply:** The newer approved direction is the compact warm-white, navy/blue and gold four-company landing page from GitHub, superseding the earlier ivory/evergreen two-product layout. Keep legal documents as drafts, preserve original assets and enquiry infrastructure, and do not publish without explicit authorization.
