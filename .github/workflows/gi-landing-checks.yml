@@ -30,4 +30,7 @@ jobs:
       - name: Typecheck website
         run: pnpm --filter @workspace/generational-intelligence typecheck
       - name: Build website
+        env:
+          PORT: '4173'
+          BASE_PATH: '/'
         run: pnpm --filter @workspace/generational-intelligence build
