@@ -33,4 +33,10 @@ Website refinements must follow the owner's approved external implementation wit
 
 **Why:** The owner repeatedly flagged oversized presentation and explicitly withheld creative discretion for the compact-scale refinement.
 
-**How to apply:** The newer approved direction is the compact warm-white, navy/blue and gold four-company landing page from GitHub, superseding the earlier ivory/evergreen two-product layout. Keep legal documents as drafts, preserve original assets and enquiry infrastructure, and do not publish without explicit authorization.
+**How to apply:** The newer approved direction is the compact warm-white, navy/blue and gold four-company landing page from GitHub, superseding the earlier ivory/evergreen two-product layout. Preserve original assets and enquiry infrastructure, and do not publish without explicit authorization.
+
+The owner subsequently requested factual publication-facing legal information instead of conspicuous draft placeholders, limited to inspected implementation. They explicitly accepted temporary omission of the residential registered-office address and prohibited adding any physical address.
+
+**Why:** The owner wants the existing site prepared for a separate publishing decision without invented legal particulars or claims of compliance. Acceptance of omission does not resolve the statutory-disclosure question.
+
+**How to apply:** Keep legal text grounded in observed practices; flag missing legal particulars to the owner. Do not invent retention periods, addresses, privacy contact details or compliance assurances, and do not treat a request to prepare content as permission to deploy.
