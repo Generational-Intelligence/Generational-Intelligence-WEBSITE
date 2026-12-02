@@ -126,3 +126,17 @@ mtime_ms = 1796222407888
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:17751259-28da-4521-97da-0e0ca89b9305/83a274b4-d8e1-4aec-9f4b-3bf46a9e896a/b5e59d80-58d6-42aa-b6b1-709b11273dc3"
 storage_version_token = "1796222478036087"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "BlKpCfNZI43zQnWhzwwPC"
+uri = "file://attached_assets/testing_screenshot/e616fo.jpg"
+type = "image"
+title = "Live enquiry form — validation evidence"
+description = "Blank submission displays three field errors. No enquiry request was sent."
+logical_id = "ea639194-8583-4f6b-b459-a41a359977bf"
+content_hash = "sha256:d59ff060d6e9e5c332069feaf75451f230907e10b75e2dce08c45b342fc96884"
+size = 100769
+mtime_ms = 1796223006033
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:17751259-28da-4521-97da-0e0ca89b9305/ea639194-8583-4f6b-b459-a41a359977bf/8bf3d3af-0ad4-4bbb-a519-cc483d2bd054"
+storage_version_token = "1796223030912200"
+content_type = "image/jpeg"
