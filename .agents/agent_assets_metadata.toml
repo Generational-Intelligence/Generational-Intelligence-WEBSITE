@@ -70,3 +70,59 @@ mtime_ms = 1795794737043
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:17751259-28da-4521-97da-0e0ca89b9305/b0ef97c2-ce74-4329-85b8-4f1d0374c5cf/f4a3ce3b-eb6b-44a1-a983-679b18fac845"
 storage_version_token = "1795794757570752"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "MCVP8n1452O6OTvTIolx8"
+uri = "file://attached_assets/testing_screenshot/q0kuji.jpg"
+type = "image"
+title = "Live website — desktop 1440px"
+description = "Current public homepage: header, hero and four-company grid."
+logical_id = "1030d3d1-b1c1-4b2c-8a9f-d9384f52535b"
+content_hash = "sha256:06c884a5017dac10c81b12c06c8879e81ca92e98422e0f5bd98869568c4bfdc8"
+size = 100771
+mtime_ms = 1796222407884
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:17751259-28da-4521-97da-0e0ca89b9305/1030d3d1-b1c1-4b2c-8a9f-d9384f52535b/fee67cc0-12d7-417e-8b0f-c5c52df8cb8a"
+storage_version_token = "1796222476698557"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "K91mK3q5RZsBTpCF5VwWe"
+uri = "file://attached_assets/testing_screenshot/q5bf6l.jpg"
+type = "image"
+title = "Live website — tablet 768px"
+description = "Current public homepage at the tablet breakpoint."
+logical_id = "214b886f-ed9a-4a42-9932-800c617c6245"
+content_hash = "sha256:554ea87a25f98ee2c4ec97cc6a091869e1676a2318f8ac32ad903cd0375be08f"
+size = 90666
+mtime_ms = 1796222407885
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:17751259-28da-4521-97da-0e0ca89b9305/214b886f-ed9a-4a42-9932-800c617c6245/dc06c826-5d1c-4ceb-ac5c-fd85d8108b70"
+storage_version_token = "1796222477152378"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "4oP7eEUeyxhz8J98tVNd7"
+uri = "file://attached_assets/testing_screenshot/1ys8xk.jpg"
+type = "image"
+title = "Live website — mobile 390px"
+description = "Current public homepage with stacked company cards."
+logical_id = "2df31021-4a66-48ed-937f-7b19abfffc7b"
+content_hash = "sha256:743b9a5a10bdf5c992339bd19c3b151eb1a5bbd3b78abc413909fbb447982928"
+size = 46236
+mtime_ms = 1796222407888
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:17751259-28da-4521-97da-0e0ca89b9305/2df31021-4a66-48ed-937f-7b19abfffc7b/d0bf5ed9-869d-43ec-a736-c2f027ee13e9"
+storage_version_token = "1796222477603783"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "nurRjBM2LaSF2Bh5bDcq2"
+uri = "file://attached_assets/testing_screenshot/vaxizs.jpg"
+type = "image"
+title = "Live website — narrow mobile 320px"
+description = "Current public homepage showing the four-line hero heading."
+logical_id = "83a274b4-d8e1-4aec-9f4b-3bf46a9e896a"
+content_hash = "sha256:e8a6ff22ca5ab2a5b8e17d7bc0575cb3dbefe213c7595291c32dba1321bf6fd2"
+size = 32314
+mtime_ms = 1796222407888
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:17751259-28da-4521-97da-0e0ca89b9305/83a274b4-d8e1-4aec-9f4b-3bf46a9e896a/b5e59d80-58d6-42aa-b6b1-709b11273dc3"
+storage_version_token = "1796222478036087"
+content_type = "image/jpeg"
