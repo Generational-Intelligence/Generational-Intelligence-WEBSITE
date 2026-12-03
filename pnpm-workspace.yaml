@@ -160,3 +160,5 @@ overrides:
   esbuild: "0.28.2"
   # orval pins js-yaml to an exact version older than the CVE fix (>=4.3.2)
   js-yaml: '4.3.2'
+  # GHSA-ghv9-86vm-4v8m: fix Windows batch-file command injection.
+  'cross-spawn@>=7.0.0 <7.1.0': '7.1.0'
