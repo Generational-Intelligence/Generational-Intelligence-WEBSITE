@@ -1,4 +1,5 @@
 import { useForm } from 'react-hook-form';
+import { useRef } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ArrowUpRight, CarFront, MapPinned } from 'lucide-react';
@@ -11,10 +12,10 @@ import { useToast } from '@/hooks/use-toast';
 import { CompanyBrand } from '@/components/company-brand';
 
 const schema = z.object({
-  name: z.string().trim().min(2, 'Please enter your name.'),
-  email: z.string().trim().email('Please enter a valid email address.'),
-  company: z.string().optional(),
-  message: z.string().trim().min(10, 'Please write at least ten characters.'),
+  name: z.string().trim().min(2, 'Please enter your name.').max(120),
+  email: z.string().trim().email('Please enter a valid email address.').max(254),
+  company: z.string().max(160).optional(),
+  message: z.string().trim().min(10, 'Please write at least ten characters.').max(5000),
 });
 type Enquiry = z.infer<typeof schema>;
 const companies = [
@@ -41,11 +42,14 @@ function CompanyCard({company}:{company:(typeof companies)[number]}) {
 
 export default function Home(){
   const {toast}=useToast(), submit=useSubmitQuery();
+  const submissionKey=useRef<string | null>(null);
   const form=useForm<Enquiry>({resolver:zodResolver(schema),defaultValues:{name:'',email:'',company:'',message:''}});
   const onSubmit=(values:Enquiry)=>{
     if(submit.isPending)return;
-    submit.mutate({data:values},{
-      onSuccess:()=>{toast({title:'Enquiry sent',description:'Thank you. We have received your message.'});form.reset();},
+    submissionKey.current ??= crypto.randomUUID();
+    const website=(document.getElementById('enquiry-website') as HTMLInputElement | null)?.value ?? '';
+    submit.mutate({data:{...values,idempotencyKey:submissionKey.current,website}},{
+      onSuccess:()=>{toast({title:'Enquiry sent',description:'Thank you. We have received your message.'});form.reset();submissionKey.current=null;},
       onError:()=>toast({variant:'destructive',title:'Enquiry not sent',description:'Please try again. Your message remains in the form.'})
     });
   };
@@ -64,6 +68,7 @@ export default function Home(){
       <section className="gi-wrap gi-section gi-contact" aria-labelledby="contact-heading">
         <div><h2 id="contact-heading">Contact us</h2><p>Have a question or want to learn more? Send us a message and we'll get back to you.</p></div>
         <Form {...form}><form className="gi-form" noValidate aria-busy={submit.isPending} onSubmit={form.handleSubmit(onSubmit)}>
+          <div hidden aria-hidden="true"><label htmlFor="enquiry-website">Website<input id="enquiry-website" name="website" type="text" autoComplete="off" tabIndex={-1}/></label></div>
           <div className="gi-form-row">
             <FormField control={form.control} name="name" render={({field})=><FormItem><FormLabel>Name</FormLabel><FormControl><Input {...field} autoComplete="name" placeholder="Your name" data-testid="input-name"/></FormControl><FormMessage/></FormItem>}/>
             <FormField control={form.control} name="email" render={({field})=><FormItem><FormLabel>Email</FormLabel><FormControl><Input {...field} type="email" autoComplete="email" placeholder="Your email" data-testid="input-email"/></FormControl><FormMessage/></FormItem>}/>

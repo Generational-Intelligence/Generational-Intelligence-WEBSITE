@@ -1,4 +1,5 @@
 import {
+  index,
   integer,
   jsonb,
   pgTable,
@@ -44,4 +45,22 @@ export const querySubmissions = pgTable("gi_query_submissions", {
   company: text("company"),
   message: text("message").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-});
+  idempotencyKey: text("idempotency_key").unique(),
+  payloadHash: text("payload_hash"),
+  deliveryStatus: text("delivery_status").notNull().default("legacy"),
+  deliveryAttempts: integer("delivery_attempts").notNull().default(0),
+  nextDeliveryAt: timestamp("next_delivery_at", { withTimezone: true }),
+  lastDeliveryAttemptAt: timestamp("last_delivery_attempt_at", { withTimezone: true }),
+  deliveredAt: timestamp("delivered_at", { withTimezone: true }),
+  deliveryError: text("delivery_error"),
+  claimToken: uuid("claim_token"),
+}, table => [index("gi_query_delivery_due_idx").on(table.deliveryStatus, table.nextDeliveryAt)]);
+
+export const enquiryRateEvents = pgTable("gi_enquiry_rate_events", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  clientKey: text("client_key").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, table => [
+  index("gi_enquiry_rate_client_created_idx").on(table.clientKey, table.createdAt),
+  index("gi_enquiry_rate_created_idx").on(table.createdAt),
+]);

@@ -1,1 +1,2 @@
 - [Portfolio editorial policy](portfolio-editorial-policy.md) — Approved copy, pre-launch status, original logos and Triskelion identity, and compact footer-only About placement.
+- [Autoscale startup probes](autoscale-startup-probes.md) — Correlate `/api` probe errors with listener readiness before treating them as application failures.
