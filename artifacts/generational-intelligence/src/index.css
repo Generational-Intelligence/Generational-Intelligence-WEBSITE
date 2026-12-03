@@ -37,6 +37,7 @@
 .gi-card:nth-child(4n+1),.gi-card:nth-child(4n+4){border-bottom:2px solid #367EAF}.gi-card:nth-child(4n+2),.gi-card:nth-child(4n+3){border-bottom:2px solid #C39845}
 .gi-card-brand{display:flex;align-items:center;gap:13px;min-height:48px}
 .gi-logo-panel{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:#143C48;padding:7px 14px;height:56px;max-width:270px}.gi-logo-panel img{width:auto;max-width:100%;max-height:42px;object-fit:contain}
+.gi-logo-panel--carma{background:#143C48;padding:5px 12px;max-width:275px}.gi-logo-panel--carma img{max-height:46px}.gi-logo-panel--hidden-gems{background:transparent;padding:0;height:48px;max-width:48px}.gi-logo-panel--hidden-gems img{width:48px;height:48px;max-height:48px}
 .gi-fallback-icon{display:grid;place-items:center;background:#E9F3F8;color:#156D9E;width:46px;height:46px;border-radius:8px}.gi-card-brand h3{font:800 21px/1.2 'Manrope',sans-serif;letter-spacing:-.03em}
 .gi-card p{margin:13px 0 8px;font-size:15px;max-width:50ch}.gi-card-link{margin-top:auto;padding-top:8px}.gi-card-link a,.gi-card-link span{min-height:34px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#896115}.gi-card-link a:hover{text-decoration:underline}.gi-card-link span{color:#4E626D;font-weight:500}
 .gi-contact{display:grid;grid-template-columns:minmax(180px,.85fr) minmax(0,2.15fr);gap:36px}.gi-contact h2{margin-bottom:12px}.gi-contact p{margin:0;max-width:31ch}
