@@ -2,7 +2,7 @@ import { useForm } from 'react-hook-form';
 import { useRef } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowUpRight, CarFront, MapPinned } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useSubmitQuery } from '@workspace/api-client-react';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -19,19 +19,17 @@ const schema = z.object({
 });
 type Enquiry = z.infer<typeof schema>;
 const companies = [
-  {slug:'angaro',name:'Angaro',description:'Delivery and fleet operations, route planning and practical tools for delivery teams.',url:'https://angaro.ie',logo:'angaro-original.png',icon:null},
-  {slug:'gatherwell',name:'GatherWell',description:'A workplace catering and services marketplace connecting businesses with providers.',url:'https://gatherwell.ie',logo:'gatherwell-original.png',icon:null},
-  {slug:'carma',name:'CARMA',description:'Vehicle information, maintenance history and greater trust for owners, mechanics and buyers.',url:'https://carmavintel.eu',logo:null,icon:CarFront},
-  {slug:'hidden-gems',name:'Hidden Gems',description:'A community noticeboard for local events, activities, places and neighbourhood discoveries.',url:null,logo:null,icon:MapPinned},
+  {slug:'angaro',name:'Angaro',description:'Delivery and fleet operations, route planning and practical tools for delivery teams.',url:'https://angaro.ie',logo:'angaro-original.png'},
+  {slug:'gatherwell',name:'GatherWell',description:'A workplace catering and services marketplace connecting businesses with providers.',url:'https://gatherwell.ie',logo:'gatherwell-original.png'},
+  {slug:'carma',name:'CARMA',description:'Vehicle information, maintenance history and greater trust for owners, mechanics and buyers.',url:'https://carmavintel.eu',logo:'carma-white.svg'},
+  {slug:'hidden-gems',name:'Hidden Gems',description:'A community noticeboard for local events, activities, places and neighbourhood discoveries.',url:null,logo:'hidden-gems.svg'},
 ] as const;
 const legal = [{url:'/company-information',name:'Company Information'},{url:'/privacy',name:'Privacy Policy'},{url:'/terms',name:'Website Terms'}];
 
 function CompanyCard({company}:{company:(typeof companies)[number]}) {
-  const Icon=company.icon;
   return <article className="gi-card" data-testid={'card-project-'+company.slug}>
     <div className="gi-card-brand">
-      {company.logo ? <><span className="gi-logo-panel"><img src={import.meta.env.BASE_URL+'brand-assets/'+company.logo} alt="" loading="lazy" /></span><h3 className="sr-only">{company.name}</h3></> :
-        <><span className="gi-fallback-icon" aria-hidden="true">{Icon && <Icon size={25} />}</span><h3>{company.name}</h3></>}
+      <><span className={'gi-logo-panel gi-logo-panel--'+company.slug}><img src={import.meta.env.BASE_URL+'brand-assets/'+company.logo} alt="" loading="lazy" /></span><h3 className={company.slug==='hidden-gems' ? '' : 'sr-only'}>{company.name}</h3></>
     </div>
     <p>{company.description}</p>
     <div className="gi-card-link">
