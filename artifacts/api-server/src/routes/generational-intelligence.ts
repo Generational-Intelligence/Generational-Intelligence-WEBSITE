@@ -1,5 +1,4 @@
 import { Router, type IRouter } from "express";
-import { ReplitConnectors } from "@replit/connectors-sdk";
 import { and, asc, count, desc, eq } from "drizzle-orm";
 import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { extname } from "node:path";
@@ -20,8 +19,6 @@ import {
   RequestStudioUploadResponse,
   RollbackStudioSnapshotParams,
   RollbackStudioSnapshotResponse,
-  SubmitQueryBody,
-  SubmitQueryResponse,
   UpdateStudioProjectBody,
   UpdateStudioProjectParams,
   UpdateStudioProjectResponse,
@@ -31,7 +28,9 @@ import {
   projects,
   publishedSnapshots,
   querySubmissions,
+  pool,
 } from "@workspace/db";
+import { createEnquiryHandler } from "../lib/enquiryHandler";
 import { ObjectStorageService } from "../lib/objectStorage";
 import approvedPublicSnapshot from "../content/published-site.json";
 
@@ -215,63 +214,7 @@ router.get("/objects/*path", async (req, res) => {
   }
 });
 
-router.post("/queries", async (req, res) => {
-  const parsed = SubmitQueryBody.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: "Please check the form and try again" });
-    return;
-  }
-
-  const destination = process.env.QUERY_DESTINATION_EMAIL;
-  if (!destination) {
-    req.log.error("QUERY_DESTINATION_EMAIL is not configured");
-    res.status(503).json({ error: "Query delivery is temporarily unavailable" });
-    return;
-  }
-
-  try {
-    const submission = parsed.data;
-    await db.insert(querySubmissions).values(submission);
-
-    const subject = `Website query from ${submission.name}`;
-    const text = [
-      `Name: ${submission.name}`,
-      `Email: ${submission.email}`,
-      `Company: ${submission.company || "Not provided"}`,
-      "",
-      submission.message,
-    ].join("\n");
-    const raw = Buffer.from(
-      [
-        `To: ${destination}`,
-        `Reply-To: ${submission.email}`,
-        `Subject: ${subject}`,
-        "Content-Type: text/plain; charset=utf-8",
-        "",
-        text,
-      ].join("\r\n"),
-    ).toString("base64url");
-
-    const connectors = new ReplitConnectors();
-    const response = await connectors.proxy(
-      "google-mail",
-      "/gmail/v1/users/me/messages/send",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ raw }),
-      },
-    );
-    if (!response.ok) {
-      throw new Error(`Gmail delivery failed with ${response.status}`);
-    }
-
-    res.status(201).json(SubmitQueryResponse.parse({ accepted: true }));
-  } catch (error) {
-    req.log.error({ err: error }, "Unable to deliver public query");
-    res.status(502).json({ error: "Unable to send your query right now" });
-  }
-});
+router.post("/queries", createEnquiryHandler(pool));
 
 router.get("/studio/bootstrap", async (req, res) => {
   res.json(

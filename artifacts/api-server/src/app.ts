@@ -1,8 +1,8 @@
 import express, { type Express } from "express";
-import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { configureApiSecurity, apiErrorHandler } from "./lib/apiSecurity";
 import {
   STUDIO_API_PREFIX,
   blockStudioInProduction,
@@ -30,7 +30,7 @@ app.use(
     },
   }),
 );
-app.use(cors({ credentials: true, origin: true }));
+configureApiSecurity(app);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -40,5 +40,7 @@ if (isProduction) {
 }
 
 app.use("/api", router);
+
+app.use(apiErrorHandler);
 
 export default app;

@@ -54,14 +54,30 @@ paths:
             schema:
               $ref: "#/components/schemas/QueryInput"
       responses:
+        "200":
+          description: Previously persisted enquiry with matching idempotency key
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QueryReceipt"
         "201":
-          description: Query accepted
+          description: Enquiry persisted; notification delivery is tracked separately
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/QueryReceipt"
         "400":
           description: Invalid query
+        "403":
+          description: Origin not permitted
+        "409":
+          description: Submission key conflicts with another payload
+        "413":
+          description: Request too large
+        "429":
+          description: Shared-store enquiry limit reached
+        "503":
+          description: Acceptance unavailable or required configuration missing
   /studio/bootstrap:
     get:
       operationId: getStudioBootstrap
@@ -359,12 +375,14 @@ components:
           items: { $ref: "#/components/schemas/PublicProject" }
     QueryInput:
       type: object
-      required: [name, email, message]
+      required: [name, email, message, idempotencyKey]
       properties:
-        name: { type: string, minLength: 2 }
-        email: { type: string, format: email }
-        company: { type: string }
-        message: { type: string, minLength: 10 }
+        name: { type: string, minLength: 2, maxLength: 120 }
+        email: { type: string, format: email, maxLength: 254 }
+        company: { type: string, maxLength: 160 }
+        message: { type: string, minLength: 10, maxLength: 5000 }
+        idempotencyKey: { type: string, format: uuid }
+        website: { type: string, maxLength: 0, description: Anti-spam field; must remain empty }
     QueryReceipt:
       type: object
       required: [accepted]
