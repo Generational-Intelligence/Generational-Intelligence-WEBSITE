@@ -23,6 +23,12 @@ The earlier two-product presentation used “In Development” labels. The owner
 
 **How to apply:** Follow the approved four-company implementation for Angaro, GatherWell, CARMA and Hidden Gems. Preserve its missing-logo placeholders and “Website coming soon” for Hidden Gems; do not invent its URL or artwork.
 
+For corporate and nature-of-business disclosures, describe research, design, development and intended commercialisation of proprietary software and digital platforms. Subscriptions, platform access fees and related digital services are an intended model, not evidence of current revenue. GatherWell's positioning is workplace service management for operators coordinating catering, events and recurring services; its marketplace direction is intended, not confirmed available.
+
+**Why:** The owner specified these distinctions for accurate corporate disclosure and business verification, without invented commercial or availability claims.
+
+**How to apply:** Keep homepage and company-information descriptions consistent. Identify this as the company's corporate website without asserting registered domain ownership. Do not add unverified office addresses, director details or incorporation dates, and do not publish until the registered-office decision is resolved.
+
 Company/About information should be small and unobtrusive at the very bottom of the footer, not a large standalone section in the middle of the homepage.
 
 **Why:** The owner said it “doesn't need to be this huge, big section” and asked for a little company information alongside the legal details.
