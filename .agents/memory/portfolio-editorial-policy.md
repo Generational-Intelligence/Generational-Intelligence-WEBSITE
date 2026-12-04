@@ -21,7 +21,13 @@ The earlier two-product presentation used “In Development” labels. The owner
 
 **Why:** The owner explicitly made GitHub's approved implementation the source of truth, rather than requesting another independently authored redesign. Reachable product websites still do not establish commercial launch.
 
-**How to apply:** Follow the approved four-company implementation for Angaro, GatherWell, CARMA and Hidden Gems. Preserve its missing-logo placeholders and “Website coming soon” for Hidden Gems; do not invent its URL or artwork.
+**How to apply:** Follow the approved four-product implementation for Angaro, GatherWell, CARMA and Hidden Gems. The owner subsequently requested integration of the supplied logo-review artwork in place of placeholders. Preserve “Website coming soon” for Hidden Gems; do not invent its URL or artwork.
+
+The supplied CARMA SVG is a reproduction of the owner's original, not automatically proof of exact-original fidelity. The owner requires comparison with the original and an explicit fidelity flag when the original is unavailable.
+
+**Why:** The owner authorised integrating the existing logo-review work but explicitly prohibited invented replacement logos and required uncertainty about the CARMA tracing to be reported.
+
+**How to apply:** Preserve the supplied artwork, distinguish reproduction from a verified exact original, and obtain original/fidelity approval rather than silently redrawing it again.
 
 For corporate and nature-of-business disclosures, describe research, design, development and intended commercialisation of proprietary software and digital platforms. Subscriptions, platform access fees and related digital services are an intended model, not evidence of current revenue. GatherWell's positioning is workplace service management for operators coordinating catering, events and recurring services; its marketplace direction is intended, not confirmed available.
 

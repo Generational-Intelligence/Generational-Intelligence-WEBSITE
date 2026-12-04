@@ -1,6 +1,6 @@
 # Generational Intelligence
 
-A public software portfolio backed by an explicitly approved snapshot, with a separate development-only editorial Studio.
+A Git-reviewed public software portfolio, with a separate development-only editorial Studio and legacy snapshot API.
 
 ## Run & Operate
 
@@ -33,7 +33,7 @@ A public software portfolio backed by an explicitly approved snapshot, with a se
 
 - The custom domains belong only to the published root web artifact; never point DNS at a `.replit.dev` development URL.
 - The Studio has no production service. Production also returns `404` for every `/api/studio/*` request.
-- Drafts live only in the development database. Public production reads only `published-site.json`, which changes through an intentional Studio publish or rollback and becomes live only after republishing.
+- Drafts live only in the development database. The current four-product homepage and Company Information page share Git-reviewed public app content, not Studio snapshots. The legacy `/api/public/site` production endpoint still reads only `published-site.json`; never add a production fallback to mutable rows.
 - Approved uploaded public assets are copied into the public artifact during Studio publish; private notes and supporting files are never exported.
 - `www.generational-intelligence.com` is canonical. The apex hostname redirects there in the production public client.
 
@@ -56,7 +56,7 @@ A public software portfolio backed by an explicitly approved snapshot, with a se
 
 - Never restore a production section to the Studio artifact.
 - Never add a production fallback from the approved snapshot to mutable project rows.
-- Publishing content in Studio prepares the next deployment snapshot; it does not update the live deployment by itself.
+- Publishing content in Studio prepares the legacy API snapshot; it does not change the current Git-authored homepage or the live deployment by itself.
 
 ## Pointers
 

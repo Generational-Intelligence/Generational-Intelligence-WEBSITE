@@ -28,7 +28,7 @@ catalog:
   tailwind-merge: ^3.3.1
   tailwindcss: ^4.1.14
   tsx: ^4.21.0
-  vite: ^7.3.2
+  vite: 7.3.8
   wouter: ^3.3.5
   zod: ^3.25.76
 
@@ -48,6 +48,16 @@ onlyBuiltDependencies:
   - unrs-resolver
 
 overrides:
+  # Compatible advisory patches; keep the existing major versions and prior fixes.
+  'proxy-addr@2.0.7': 2.0.8
+  'body-parser@2.3.0': 2.4.0
+  'follow-redirects@1.16.0': 1.16.2
+  'fast-uri@3.1.7': 3.1.9
+  'markdown-it@14.3.1': 14.3.3
+  'postcss-selector-parser@6.0.10': 6.1.5
+  'qs@6.16.0': 6.16.1
+  'source-map-js@1.2.1': 1.2.2
+  '@clerk/clerk-react@5.61.3': 5.61.6
   # drizzle-kit uses an older esbuild loader; replace it with tsx.
   '@esbuild-kit/esm-loader': npm:tsx@^4.21.0
   # Replit uses linux-x64 only; exclude the other platform binaries.

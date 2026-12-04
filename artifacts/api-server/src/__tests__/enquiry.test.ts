@@ -6,6 +6,7 @@ import { buildEnquiryEmail, clientAddress, ENQUIRY_SUBJECT, keyedHash, parseEnqu
 import { configureApiSecurity, apiErrorHandler } from "../lib/apiSecurity";
 import { createEnquiryHandler } from "../lib/enquiryHandler";
 import { EnquiryError, type SqlPool } from "../lib/enquiryStore";
+import { checkEnquiryReadiness } from "../lib/enquiryReadiness";
 
 const valid = () => ({ name: "Siobhán O’Neill", email: "visitor@example.com", company: "", message: "A useful project enquiry.\nThank you.", idempotencyKey: randomUUID(), website: "" });
 test("international names and multiline messages are retained", () => {
@@ -29,6 +30,21 @@ test("bounds every untrusted field and rejects malformed objects", () => {
   assert.ok(parseEnquiry({ ...valid(), name: "x".repeat(120), company: "x".repeat(160), message: "x".repeat(5000) }));
 });
 test("honeypot rejection never masquerades as accepted", () => assert.equal(parseEnquiry({ ...valid(), website: "https://spam.invalid" }), null));
+test("readiness fails closed without configuration, checks schema without visitor data or mail", async () => {
+  let connections = 0;
+  const queries: string[] = [];
+  const pool = { connect: async () => {
+    connections++;
+    return { query: async (sql: string) => { queries.push(sql); return { rows: [], rowCount: 0 }; }, release() {} };
+  } };
+  const config = () => ({secret:"x".repeat(32),hops:0,destination:"team@example.com"});
+  assert.equal((await checkEnquiryReadiness(pool, () => { throw Error("not configured"); })).ready, false);
+  assert.equal(connections, 0);
+  assert.deepEqual(await checkEnquiryReadiness(pool, config), {ready:true,configuration:true,schema:true});
+  assert.ok(queries.filter(q=>q.startsWith("SELECT")).every(q=>q.includes("LIMIT 0")));
+  assert.deepEqual(await checkEnquiryReadiness({connect:async()=>{throw Error("missing schema")}}, config),
+    {ready:false,configuration:true,schema:false});
+});
 test("MIME subject is fixed and visitor header-like text stays encoded in body", () => {
   const value = parseEnquiry({ ...valid(), message: "Bcc: x@example.com\nSubject: spoof" })!;
   const raw = Buffer.from(buildEnquiryEmail("team@example.com", value), "base64url").toString();
@@ -92,5 +108,7 @@ test("HTTP integration: validation, CORS, security headers, body cap and persist
     assert.equal((await post({ ...valid(), message: "x".repeat(20000) })).status, 413);
     const malformed = await fetch(base + "/api/queries", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{" });
     assert.equal(malformed.status, 400);
+    const compressed = await fetch(base + "/api/queries", {method:"POST",headers:{"Content-Type":"application/json","Content-Encoding":"gzip"},body:"not a compressed frame"});
+    assert.equal(compressed.status,415);
   } finally { await new Promise<void>(resolve => server.close(() => resolve())); }
 });

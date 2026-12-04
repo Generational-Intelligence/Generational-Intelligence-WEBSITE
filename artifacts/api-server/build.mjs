@@ -15,7 +15,7 @@ async function buildAll() {
   await rm(distDir, { recursive: true, force: true });
 
   await esbuild({
-    entryPoints: [path.resolve(artifactDir, "src/index.ts"), path.resolve(artifactDir, "src/enquiryWorker.ts")],
+    entryPoints: ["index", "enquiryWorker", "enquiryCheck"].map(name => path.resolve(artifactDir, `src/${name}.ts`)),
     platform: "node",
     bundle: true,
     format: "esm",

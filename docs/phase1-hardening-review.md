@@ -89,7 +89,7 @@ Required monitoring: missed worker runs, `enquiry_worker_failed`, `enquiry_atten
 4. Configure a dedicated random `ENQUIRY_ABUSE_SECRET` of at least 32 characters through Secrets, never code/chat. It must be identical across API/worker replicas. Rotation requires coordination because it changes quota keys and existing payload hashes.
 5. Set `ENQUIRY_TRUSTED_PROXY_HOPS` only after confirming the actual trusted forwarding chain. Allowed 0–5; 0 ignores forwarding and groups by socket address. Too few hops may group legitimate visitors; too many trusted hops can trust spoofed addresses. Do not guess.
 6. Confirm `QUERY_DESTINATION_EMAIL`, production database binding and Gmail connector access without exposing values.
-7. Apply the reviewed migration manually in the separately approved environment. **Do not use automatic `drizzle push` as a production migration plan.** No migration is run by app startup or build.
+7. **Superseded for the verified Replit-managed database:** do not execute SQL or Drizzle directly against production. Replit Publish compares the development and production schemas and applies the reviewed diff. See `website-release-checklist.md`; retain the SQL as an isolated-test fixture and review aid only. No migration is run by app startup or build.
 8. Provision the independent worker scheduler and alerting. Verify dead/uncertain reconciliation procedures and access permissions.
 9. Deploy frontend/API together only after separate publication approval; the new API requires the UUID field. A stale cached old frontend will receive validation failure, not false acceptance.
 10. Perform a separately authorized synthetic delivery test. This phase sends no real enquiries or email.
