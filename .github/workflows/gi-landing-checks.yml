@@ -68,3 +68,5 @@ jobs:
           PORT: '4173'
           BASE_PATH: '/'
         run: pnpm --filter @workspace/generational-intelligence build
+      - name: Verify prerendered content and metadata
+        run: pnpm --filter @workspace/generational-intelligence test

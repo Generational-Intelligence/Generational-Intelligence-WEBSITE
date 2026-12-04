@@ -31,8 +31,8 @@ app.use(
   }),
 );
 configureApiSecurity(app);
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "100kb", inflate: false }));
+app.use(express.urlencoded({ extended: true, limit: "100kb", parameterLimit: 1000, inflate: false }));
 
 if (isProduction) {
   // Published deployments must never route or expose any Studio endpoint.

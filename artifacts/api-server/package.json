@@ -9,7 +9,8 @@
     "start": "node --enable-source-maps ./dist/index.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node test.mjs",
-    "test:integration": "node test.mjs --database"
+    "test:integration": "node test.mjs --database",
+    "check:enquiries": "node --enable-source-maps dist/enquiryCheck.mjs"
   },
   "dependencies": {
     "@clerk/express": "^1.7.62",
@@ -23,7 +24,7 @@
     "drizzle-orm": "catalog:",
     "express": "^5.2.1",
     "google-auth-library": "^10.4.1",
-    "http-proxy-middleware": "^3.0.5",
+    "http-proxy-middleware": "^3.0.11",
     "pino": "^9.14.0",
     "pino-http": "^10.5.0"
   },

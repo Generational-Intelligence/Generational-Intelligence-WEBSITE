@@ -11,11 +11,11 @@ export function configureApiSecurity(app: Express) {
     res.setHeader("Cache-Control", "no-store");
     next();
   });
-  app.use("/api/queries", express.json({ limit: "16kb" }));
+  app.use("/api/queries", express.json({ limit: "16kb", inflate: false }));
 }
 
 export const apiErrorHandler: ErrorRequestHandler = (error, req, res, _next) => {
-  const status = error?.type === "entity.too.large" ? 413 : error?.type === "entity.parse.failed" ? 400 : 500;
+  const status = error?.type === "entity.too.large" ? 413 : error?.type === "encoding.unsupported" ? 415 : error?.type === "entity.parse.failed" ? 400 : 500;
   req.log.warn({ event: "request_rejected", status }, "Request could not be processed");
-  res.status(status).json({ error: status === 413 ? "Request is too large" : status === 400 ? "Invalid JSON" : "Request could not be processed" });
+  res.status(status).json({ error: status === 413 ? "Request is too large" : status === 415 ? "Compressed request bodies are not supported" : status === 400 ? "Invalid JSON" : "Request could not be processed" });
 };
